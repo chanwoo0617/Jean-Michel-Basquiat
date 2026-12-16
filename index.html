@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>장 미쉘 바스키야</title>    
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <meta property="og:title" content="장미 쉘 바스키야" />
+    <meta property="og:description" content="" />
+    <meta property="og:image" content="img/ogimg.png" />
+    <meta property="og:type" content="article" />
+</head>
+<link rel="stylesheet" href="style.css">
+<section>
+<body>
+    <nav>
+        <ul>
+            <a href="#link1"><li>Profile</li></a>
+            <a href="#link2"><li>Gallery</li></a>
+            <a href="#link3"><li>Work</li></a>
+        </ul>
+    </nav>
+    <div class="box box0">
+        <img src="img/S1.png" alt="바스키야">
+    </div>
+    <div class="box box1" id="link1">
+        <img src="img/S2.png" alt="프로필">
+        <div class="profile-text">
+            <h1>Jean-Michel Basquiat<br>(1960–1988)</h1>
+            <p class="p1">“I don’t think about art when I’m working. I try to think about life.”</p>
+            <p class="p2">An icon of Neo-Expressionism who shook the 1980s<br>
+            New York art scene. Starting as the street art duo SAMO©,<br>
+            he intuitively captured the contradictions of race, power, and<br>
+            capitalism on canvas through bold symbols—such as crowns,<br>
+            skulls, and text—paired with raw brushstrokes. Though<br>
+            his life was brief, he forged an unmistakable visual language<br>
+            that left a profound mark on contemporary art and pop culture.</p>
+            <img class="logo" src="img/logo.png" alt="바스키아 로고">
+    </div>
+        </div>
+    </div>
+        <div class="box box2" id="link2">
+            <input type="radio" name="g" id="g1" checked>
+            <input type="radio" name="g" id="g2">
+            <input type="radio" name="g" id="g3">
+            <input type="radio" name="g" id="g4">
+        
+            <img class="p1g" src="img/G1.png" alt="갤러리1">
+            <img class="p2g" src="img/G2.png" alt="갤러리2">
+            <img class="p3g" src="img/G3.png" alt="갤러리3">
+            <img class="p4g" src="img/G4.png" alt="갤러리4">
+        
+            <label for="g1"><img src="img/LB.png" alt="이전"></label>
+            <label for="g2"><img src="img/RB.png" alt="다음"></label>
+        </div>
+    </div>
+    <div class="box box3" id="link3">
+        <figure><img src="img/w1.png" alt="Horn Players"><figcaption>Horn Players<br>(1983)</figcaption></figure>
+        <figure><img src="img/w2.png" alt="Charles the First"><figcaption>Charles the First<br>(1982)</figcaption></figure>
+        <figure><img src="img/w3.png" alt="Irony of Negro Policeman"><figcaption>Irony of Negro Policeman<br>(1981)</figcaption></figure>
+    </div>
+</section>
+<script>
+    const text = document.querySelector('.profile-text');
+    new IntersectionObserver(([entry]) => {
+        text.classList.toggle('show', entry.isIntersecting);
+    }, { threshold: 0.3 }).observe(text);
+
+    const g = document.querySelectorAll('.box2 input');
+    document.querySelectorAll('.box2 label').forEach((b, k) => b.onclick = e => {
+    e.preventDefault();
+    const now = [...g].findIndex(x => x.checked);
+    g[(now + (k ? 1 : -1) + 4) % 4].checked = true;
+    });    
+</script>
+</body>
+</html>

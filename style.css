@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto+Slab:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Momo+Trust+Display&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+    text-decoration: none;
+}
+
+nav{
+    width: 100%;
+    height: 80px;
+    background: black;
+    padding-top: 15px;
+}
+ul{
+    display: flex;
+    justify-content: center;
+    gap: 200px;
+}
+li{
+    font-family: "Roboto Slab", serif;
+    font-weight: 700;
+    color: white;
+    font-size: 48px;
+    transition: transform 0.3s;   
+}
+li:hover {
+    transform: scale(1.2);        
+}
+
+section{
+    width: 100%;
+}
+
+.box{
+    width: 100%;
+}
+
+.box > img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.box1 { position: relative; }
+
+.profile-text {
+    position: absolute;
+    left: 49%;
+    top: 15%;
+    width: 42%;
+    line-height: 1.7;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.5s, transform 1.5s;
+}
+
+.profile-text h1 {
+    font-family: "Playfair Display", serif;
+    font-weight: 400;
+    font-size: 1.9vw;    
+    line-height: 1.4;
+}
+
+.profile-text .p1 {
+    white-space: nowrap;
+    margin-top: 2vw;   
+    font-size: 1.3vw;
+}
+
+.profile-text .p2 {
+    margin-top: 20px;      
+    font-size: 1.3vw;
+}
+
+.profile-text.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.profile-text .logo {
+    display: block;
+    width: 10vw; 
+    margin: 3vw auto 0;     
+}
+
+.box2 {
+    height: 55vw;
+    background: url('img/S3.png') center / cover;
+    position: relative;
+}
+.box2 input { display: none; }
+
+.box2 > img {
+    opacity: 0;
+    transition: opacity 1s;
+    width: auto;
+    height: 80%;
+    position: absolute;
+    left: 50%;
+    top: 10%;
+    transform: translateX(-50%);
+}
+#g1:checked ~ .p1g,
+#g2:checked ~ .p2g,
+#g3:checked ~ .p3g,
+#g4:checked ~ .p4g { opacity: 1; }
+
+.box2 label {
+    position: absolute;
+    top: 50%;
+    cursor: pointer;
+}
+.box2 label img { width: 3vw; height: auto; display: block; }
+.box2 label:first-of-type { left: 13vw; }
+.box2 label:last-of-type { right: 13vw; }
+
+.box2 label img {
+    filter: brightness(1) drop-shadow(0 0 0 white) drop-shadow(0 0 0 white);
+    transition: filter 0.5s;
+}
+.box2 label:hover img {
+    filter: brightness(0) drop-shadow(0 0 4px white) drop-shadow(0 0 10px white);
+}
+
+.box3 {
+    height: 55vw;
+    background: url('img/S4.png') center / 100% 100%;
+    display: flex;
+    justify-content: center;
+    gap: 7vw;
+}
+.box3 figure { width: 20vw; text-align: center; }
+.box3 figure img { width: 100%; height: auto; }
+.box3 figcaption {
+    font-family: "Momo Trust Display", sans-serif;
+    font-size: 1.5vw;
+    margin-top: 1vw;
+}
+
+.box3 figure:nth-child(1) { margin-top: 8vw; }
+.box3 figure:nth-child(2) { margin-top: 12vw; }
+.box3 figure:nth-child(3) { margin-top: 6vw; }
+
+.box3 figcaption {
+    color: black;             
+    transition: color 0.5s;    
+}
+.box3 figure:hover figcaption {
+    color: white;
+}
